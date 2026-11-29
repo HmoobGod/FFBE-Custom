@@ -1,0 +1,17 @@
+# Stage137 — summon resource and frame timing candidate
+
+Parent: 1783e85ed6d59f8c4f2949ae42e4606c50d25bb1. Owner confirms summon failure at both 1x and 3x; no repeat 9090 device test. Recovered and verified Stage136 (1Xio4l1PPR_iuSTt3wBJm9gH0sXUZzRUR) and Stage133 evidence (5 and 57 indexed hashes). Signed9090 and unsigned parent preserved.
+
+## Implemented
+- Native gacha downloader uses estimated 50000/100000 sizes; force flag +0x10 bypasses existing-file check at three-argument createRequest. New narrow gacha image materializer validates matching destination, installed overlay/client files or genuine engine GET, bounded image bounds/MIME, fsync and atomic no-replace publication. Native false/no-queue only for successfully validated local art; original path for failures and unrelated files. Restore earlier hook if installation fails. No fake art or success.
+- Director::drawScene +0x44 shared virtual delta (+0x100) scaled once by 3 when requested and eligible; real delta (+0x104), pause, invalid/large delta and baseline preserved. Conditional restore on return, nested guard, no double scheduler scaling. Native instruction pins verified, visible persistent controls reused, applied-state logs distinguish UI from actual hook.
+- 17 JVM resource cases, 6 actual packaged CPython GET/HEAD/missing/no-save cases and 21 Node mock groups PASS (44 total). Real image from existing private Drive 1c-Z6BswBT7OPh-J_osiiDWNxuhaBJglv verified 67561 bytes SHA256 147c404dc19d3ef3b88bc8f0afcc4263c84aa6001dd7226afa4d3d2063b58ce2; four matching packaged summon IDs. Image retained privately as evidence, not added to APK. 10 actual ARM64 instruction pins, JS syntax, Java8/API33 compile, D8, aapt, dexdump, zipalign and unsigned signer preflight PASS.
+- 3601/3604 APK entries unchanged; only versionCode, classes7.dex and JS companion changed. Native libgame unchanged b109c95baf642aa29661dc44a3ac47150fbd7c86483666ed59960242b321c220; app.imy unchanged 3fd2a0211c210cd69c8113c747c3f95bfed44cd9de8cda873c8814139734adea. 476 stored entries aligned, 95 Python entries and 19 existing asset hashes retained. Existing resume and zero-NRG implementation untouched.
+
+## Private Drive checkpoint (remote raw-byte SHA256 readback verified)
+- Unsigned 9091: 1nfXYgjMc5g0JKH8C2I9v6_BvGWpom6Y5, 77509757 B, SHA256 268b8c5c914e8eead1e0458151c656bdb80ac2052f01fd8d5344cb674b55f11c.
+- sign137.py: 12AU7Y0ttb-EaLzWCXoJXXgBN9c1piU0K, 6397 B, SHA256 d5cbb111a9820d03acc5f732ec290e7790bf3f4e4467fbd649056fcf7efdf004.
+- Reusable evidence/workspace: 1Tmb4LqBHuG0jL4kdggAkzFff9KCJFOvT, 411255 B, SHA256 fae425f89001f229b1c191ae28ceecec04f49dce968d74dbd439a9d712764cd4, 67 indexed members; HANDOFF_STAGE137.md, full custom compiled class tree, source, scripts, tests and receipt. Reuse existing Stage133/131 and exact APK parents.
+
+## Remaining
+Exact owner missing resource and closure cause not confirmed; loose art not revision13-certified, Android bounds/MIME is not full decode, Frida mid-instruction hook relocation and Android runtime not exercised. Actual summoning, measured 3x scene/battle, NRG and restart unverified. Independent batch review pending. Owner-local signing with existing permanent identity only; never access key/password. Verify signed APK and receipt before in-place update; do not clear data/uninstall/redownload packs. Both false approval flags and production HOLDs retained. No Antigravity or schedules.
