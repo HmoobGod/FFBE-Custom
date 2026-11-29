@@ -1,0 +1,33 @@
+name: Stage132 recover exact public summon inputs
+on:
+  push:
+    branches: [stage132-community-summon-inputs]
+    paths: ['.github/workflows/stage132-community-summon-inputs.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Retrieve and verify exact upstream Git blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir -p stage132/content
+          cd stage132
+          while read -r pin path; do
+            curl -fLsS --retry 2 --max-time 90 "https://raw.githubusercontent.com/Elvlin/exvius-offline/b520e563cbc4364a07ee40331012340dc8aeb841/source/server/$path" -o "$path"
+            test "$(git hash-object "$path")" = "$pin"
+            sha256sum "$path" >> members.sha256
+          done <<'PINS'
+          bd793f648cfc10eadfe50b62feb517aabb40b855 content/menu_timeline.json
+          e56fab28f873816ee91d74ef1440abef2f94c7cd gacha_archive.py
+          PINS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage132-community-summon-inputs
+          path: ${{ runner.temp }}/stage132/
+          if-no-files-found: error
+          retention-days: 14
