@@ -24,6 +24,7 @@ jobs:
           done <<'PINS'
           bd793f648cfc10eadfe50b62feb517aabb40b855 content/menu_timeline.json
           e56fab28f873816ee91d74ef1440abef2f94c7cd gacha_archive.py
+          a2a1164a6275ff49b148ebfaf6adb7e189aa7eed raid_summon_offers.json
           PINS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
