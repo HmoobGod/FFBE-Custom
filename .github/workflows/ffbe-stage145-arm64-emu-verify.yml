@@ -1,0 +1,20 @@
+name: FFBE ARM64 isolated fixture verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install public tools in isolated virtualenv
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang llvm python3-venv
+          python3 -m venv "$RUNNER_TEMP/ffbe-emu"
+          "$RUNNER_TEMP/ffbe-emu/bin/python" -m pip install capstone==5.0.3 unicorn==2.1.2
+      - name: Assemble and emulate authored fixture (no private APK)
+        run: |
+          "$RUNNER_TEMP/ffbe-emu/bin/python" tools/stage145/verify_stage145_js_arm64_stub.py --fixture
